@@ -1,4 +1,4 @@
-# Alberto de Campos Neto - Portfólio
+# Alberto Neto - Portfólio
 
 Portfólio pessoal desenvolvido em HTML, CSS e JavaScript puro, com integração à API do GitHub para exibir automaticamente os repositórios públicos do usuário.
 
