@@ -44,7 +44,8 @@ async function carregarProjetos() {
     if (!resposta.ok) throw new Error(`GitHub respondeu com status ${resposta.status}`);
 
     const repositorios = (await resposta.json())
-      .filter(repo => !repo.fork && !repo.archived && repo.name !== `${USUARIO_GITHUB}.github.io`);
+      .filter(repo => !repo.fork && !repo.archived && repo.name !== `${USUARIO_GITHUB}.github.io`)
+      .sort((a, b) => a.name.localeCompare(b.name, "pt-BR", { sensitivity: "base" }));
 
     atualizarTotal(repositorios.length);
     gridProjetos.innerHTML = repositorios.map((repo, indice) => {
