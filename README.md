@@ -35,7 +35,7 @@ Portfólio pessoal desenvolvido em HTML, CSS e JavaScript puro, com integração
 O portfólio realiza uma requisição para a API pública do GitHub usando o nome de usuário definido no arquivo `index.html`:
 
 ```javascript
-const USUARIO_GITHUB = "alcane1959";
+const USUARIO_GITHUB = "centersoft-web";
 ```
 
 A URL da API é montada dinamicamente:
