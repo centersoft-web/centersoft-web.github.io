@@ -110,10 +110,10 @@ Em telas menores, os cards são reorganizados e o menu principal é ocultado par
 No arquivo `index.html`, localize:
 
 ```javascript
-const USUARIO_GITHUB = "alcane1959";
+const USUARIO_GITHUB = "centersoft-web";
 ```
 
-Substitua `alcane1959` pelo nome do usuário desejado.
+Substitua `centersoft-web` pelo nome do usuário desejado.
 
 ### Alterar os textos
 
@@ -183,9 +183,7 @@ Atualizações no projeto podem exigir a atualização da versão do cache do se
 
 ## 👨‍💻 Autor
 
-**Alberto de Campos Neto**
-
-- GitHub: [alcane1959](https://github.com/alcane1959)
+**Alberto Neto**
 
 ## 📄 Licença
 
