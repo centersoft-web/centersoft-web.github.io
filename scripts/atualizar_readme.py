@@ -15,7 +15,7 @@ from pathlib import Path
 START = '<!-- IA-README:INICIO -->'
 END = '<!-- IA-README:FIM -->'
 README = Path('README.md')
-MODEL = os.getenv('GEMINI_MODEL', 'gemini-3.8-flash')
+MODEL = os.getenv('GEMINI_MODEL', 'gemini-3.5-flash-lite')
 EXTENSIONS = {'.html', '.css', '.js', '.mjs', '.ts', '.tsx', '.jsx', '.py', '.json'}
 IGNORE_DIRS = {'.git', '.github', 'node_modules', 'dist', 'build', 'vendor', 'venv', '.venv', '__pycache__', 'coverage', 'tests', 'test'}
 IGNORE_NAMES = {'package-lock.json', 'yarn.lock', 'pnpm-lock.yaml', 'composer.lock', 'README.md', 'atualizar_readme.py'}
