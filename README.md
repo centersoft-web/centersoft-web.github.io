@@ -40,4 +40,6 @@ Abra o arquivo `index.html` no navegador ou utilize um servidor HTTP local. A li
 Projeto pessoal, gratuito e sem fins lucrativos, disponibilizado para fins educacionais, experimentais e recreativos. Informações legais, taxas e valores apresentados em projetos vinculados podem mudar. Confira fontes oficiais antes de tomar decisões com base nessas ferramentas.
 
 <!-- IA-README:INICIO -->
+<!-- codigo-sha256: ecff010d1d962b3d -->
+FUNCIONANDO
 <!-- IA-README:FIM -->
