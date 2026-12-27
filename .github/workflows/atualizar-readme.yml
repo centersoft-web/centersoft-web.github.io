@@ -1,50 +1,53 @@
-
 name: Atualizar README com IA
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
       - '**/*.html'
       - '**/*.css'
       - '**/*.js'
+      - '**/*.mjs'
+      - '**/*.ts'
+      - '**/*.tsx'
+      - '**/*.jsx'
       - '**/*.py'
+      - '**/*.json'
       - '!README.md'
       - '!scripts/atualizar_readme.py'
-
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: atualizar-readme-${{ github.ref }}
+  group: readme-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  atualizar-readme:
+  atualizar:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 12
     steps:
-      - name: Baixar repositório
+      - name: Baixar repositorio
         uses: actions/checkout@v4
-        with:
-          persist-credentials: true
-
       - name: Configurar Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
-      - name: Atualizar README com Gemini
+      - name: Atualizar documentacao
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.8-flash
         run: python scripts/atualizar_readme.py
-
-      - name: Salvar README atualizado
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "docs: atualizar README automaticamente [skip ci]"
-          file_pattern: README.md
+      - name: Salvar somente se houve mudanca
+        run: |
+          if git diff --quiet -- README.md; then
+            echo 'README sem alteracoes.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md
+          git commit -m 'docs: atualizar README com IA [skip ci]'
+          git push
