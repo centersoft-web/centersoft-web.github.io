@@ -162,7 +162,7 @@ def consultar_gemini(prompt):
 
     try:
         with urllib.request.urlopen(
-            requisicao, timeout=90
+            requisicao, timeout=180
         ) as resposta:
             dados = json.load(resposta)
 
